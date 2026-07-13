@@ -80,20 +80,6 @@ const RECRUITER_DATA = [
     password: 'Recruiter@123',
     companyName: 'Infosys',
     companyDescription: 'Infosys Limited is an Indian multinational information technology company that provides business consulting, information technology and outsourcing services.'
-  },
-  {
-    name: 'Vikram Singh',
-    email: 'hr.accenture@careergenie.com',
-    password: 'Recruiter@123',
-    companyName: 'Accenture',
-    companyDescription: 'Accenture plc is an Irish-American professional services company based in Dublin, specializing in information technology services and consulting.'
-  },
-  {
-    name: 'Ananya Sen',
-    email: 'hr.deloitte@careergenie.com',
-    password: 'Recruiter@123',
-    companyName: 'Deloitte',
-    companyDescription: 'Deloitte Touche Tohmatsu Limited is a British multinational professional services network. Deloitte is the largest professional services network by revenue and number of professionals in the world.'
   }
 ];
 
@@ -103,52 +89,48 @@ const JOB_DATA = {
     { title: 'Machine Learning Resident', type: 'internship', requiredSkills: ['Python', 'TensorFlow', 'PyTorch', 'SQL'], description: 'Conduct ML research and build production models for Google Cloud Platform. Background in linear algebra and statistics required.', location: 'Hyderabad', package: '₹15,00,000 / year' },
     { title: 'Site Reliability Engineer', type: 'full-time', requiredSkills: ['Go', 'Python', 'Linux', 'Docker', 'Kubernetes'], description: 'Design, write, and deliver software to improve the availability, scalability, latency, and efficiency of services.', location: 'Remote', package: '₹24,00,000 / year' },
     { title: 'Front-End Engineer', type: 'full-time', requiredSkills: ['React', 'TypeScript', 'JavaScript', 'HTML', 'CSS'], description: 'Build premium interfaces for Youtube Creator Hub. Experience with modern build systems and clean UI styling required.', location: 'Bangalore', package: '₹18,00,000 / year' },
-    { title: 'Android Developer Intern', type: 'internship', requiredSkills: ['Kotlin', 'Java', 'Android SDK', 'Git'], description: 'Design new customer features for the Android platform. Requires familiarity with Material Design and lifecycle events.', location: 'Bangalore', package: '₹10,00,000 / year' }
+    { title: 'Android Developer Intern', type: 'internship', requiredSkills: ['Kotlin', 'Java', 'Android SDK', 'Git'], description: 'Design new customer features for the Android platform. Requires familiarity with Material Design and lifecycle events.', location: 'Bangalore', package: '₹10,00,000 / year' },
+    { title: 'Cloud Security Architect', type: 'full-time', requiredSkills: ['Go', 'Python', 'AWS', 'Security', 'Docker'], description: 'Architect cloud-native infrastructure security topologies. Secure IAM boundaries across multiple workspace configurations.', location: 'Bangalore', package: '₹22,00,000 / year' }
   ],
   'Microsoft': [
     { title: 'Cloud Solution Architect', type: 'full-time', requiredSkills: ['Azure', 'C#', 'SQL', 'Cloud Computing'], description: 'Architect robust hybrid cloud configurations for enterprise clients. Requires deep knowledge of cloud service layers and security.', location: 'Noida', package: '₹22,00,000 / year' },
     { title: 'Data Scientist', type: 'full-time', requiredSkills: ['Python', 'R', 'SQL', 'Machine Learning'], description: 'Mine structured data to extract predictive insight for Windows and Office users. Build automated dashboard alerts.', location: 'Remote', package: '₹20,00,000 / year' },
     { title: 'Support Engineer Intern', type: 'internship', requiredSkills: ['Windows Server', 'Active Directory', 'Networking', 'SQL'], description: 'Resolve enterprise-tier virtualization issues. Ideal placement for students with strong networking fundamentals.', location: 'Bangalore', package: '₹6,00,000 / year' },
     { title: 'Software Development Engineer', type: 'full-time', requiredSkills: ['C++', 'C#', 'Java', 'Data Structures'], description: 'Deliver OS improvements and core compiler modifications. Requires flawless understanding of low-level memory patterns.', location: 'Hyderabad', package: '₹26,00,000 / year' },
-    { title: 'Edge Developer Intern', type: 'internship', requiredSkills: ['C++', 'JavaScript', 'HTML', 'CSS'], description: 'Develop performance modifications inside Microsoft Edge browser runtime. Ideal coding exercise for C++ students.', location: 'Remote', package: '₹9,00,000 / year' }
+    { title: 'Edge Developer Intern', type: 'internship', requiredSkills: ['C++', 'JavaScript', 'HTML', 'CSS'], description: 'Develop performance modifications inside Microsoft Edge browser runtime. Ideal coding exercise for C++ students.', location: 'Remote', package: '₹9,00,000 / year' },
+    { title: 'Teams Backend Engineer', type: 'full-time', requiredSkills: ['C#', 'TypeScript', 'Node.js', 'SQL', 'WebRTC'], description: 'Build high-performance real-time messaging backends for Microsoft Teams chat pipelines.', location: 'Noida', package: '₹21,00,000 / year' }
   ],
   'Amazon': [
     { title: 'Software Development Engineer - I', type: 'full-time', requiredSkills: ['Java', 'Spring Boot', 'SQL', 'AWS', 'Data Structures'], description: 'Implement microservice backends for Amazon Web Services (AWS) billing workflows. Relies heavily on queueing theory and caching.', location: 'Bangalore', package: '₹28,00,000 / year' },
     { title: 'Cloud Support Intern', type: 'internship', requiredSkills: ['Linux', 'Networking', 'AWS', 'Python'], description: 'Support AWS EC2 and RDS instances for scale customers. Requires scripting and troubleshooting capabilities.', location: 'Hyderabad', package: '₹8,00,000 / year' },
     { title: 'Systems Engineer', type: 'full-time', requiredSkills: ['Linux', 'Bash', 'Python', 'AWS', 'Docker'], description: 'Maintain physical data center deployments and host virtualization layers. Scripting-heavy systems role.', location: 'Remote', package: '₹16,00,000 / year' },
     { title: 'Web Development Intern', type: 'internship', requiredSkills: ['React', 'JavaScript', 'CSS', 'HTML'], description: 'Design frontend seller portals. Requires knowledge of modular CSS structures and responsive UI configurations.', location: 'Remote', package: '₹5,00,000 / year' },
-    { title: 'Business Intelligence Engineer', type: 'full-time', requiredSkills: ['SQL', 'Python', 'Tableau', 'Redshift'], description: 'Build pipeline reporting queries for international shipping stats. Requires complex query structures and analytics dashboards.', location: 'Chennai', package: '₹19,00,000 / year' }
+    { title: 'Business Intelligence Engineer', type: 'full-time', requiredSkills: ['SQL', 'Python', 'Tableau', 'Redshift'], description: 'Build pipeline reporting queries for international shipping stats. Requires complex query structures and analytics dashboards.', location: 'Chennai', package: '₹19,00,000 / year' },
+    { title: 'Operations Analyst Intern', type: 'internship', requiredSkills: ['SQL', 'Excel', 'Statistics', 'Python'], description: 'Support global logistics networks. Run statistical tests on fleet transit times and distribution cycles.', location: 'Bangalore', package: '₹6,00,000 / year' }
   ],
   'Adobe': [
     { title: 'Software Engineer', type: 'full-time', requiredSkills: ['C++', 'Java', 'Design Patterns', 'Data Structures'], description: 'Develop image processing algorithms for Photoshop core engine. Requires deep vector geometry skills.', location: 'Noida', package: '₹24,00,000 / year' },
     { title: 'Quality Assurance Intern', type: 'internship', requiredSkills: ['Selenium', 'Java', 'Python', 'Testing'], description: 'Automate rendering tests for Adobe Acrobat Web integrations. Experience with CI/CD and automation frames desired.', location: 'Bangalore', package: '₹6,50,000 / year' },
     { title: 'UI/UX Designer', type: 'full-time', requiredSkills: ['Figma', 'Adobe XD', 'HTML', 'CSS'], description: 'Design layouts for Adobe Portfolio service. Requires aesthetic eye, spacing guidelines, and glassmorphic vector creation.', location: 'Remote', package: '₹14,00,000 / year' },
     { title: 'Full-Stack Developer', type: 'full-time', requiredSkills: ['Node.js', 'React', 'MongoDB', 'Express'], description: 'Build modern sharing widgets for Adobe Document Cloud. Premium editorial styled dashboard creation.', location: 'Noida', package: '₹18,00,000 / year' },
-    { title: 'Creative Cloud Backend Intern', type: 'internship', requiredSkills: ['Node.js', 'C++', 'AWS', 'Docker'], description: 'Optimize backend synchronization algorithms for Creative Cloud assets. Requires multithreading skills.', location: 'Noida', package: '₹8,50,000 / year' }
+    { title: 'Creative Cloud Backend Intern', type: 'internship', requiredSkills: ['Node.js', 'C++', 'AWS', 'Docker'], description: 'Optimize backend synchronization algorithms for Creative Cloud assets. Requires multithreading skills.', location: 'Noida', package: '₹8,50,000 / year' },
+    { title: 'Product Manager', type: 'full-time', requiredSkills: ['Agile', 'Figma', 'Product Strategy', 'Analytics'], description: 'Manage feature roadmaps for Creative Cloud services. Coordinate across engineering and design groups.', location: 'Bangalore', package: '₹20,00,000 / year' }
   ],
   'TCS': [
     { title: 'Ninja Developer', type: 'full-time', requiredSkills: ['Java', 'SQL', 'HTML', 'CSS', 'Python'], description: 'Join TCS Tata core developer group supporting global banking applications. Clean coding, testing, and Git versioning required.', location: 'Chennai', package: '₹3,60,000 / year' },
     { title: 'Digital Systems Engineer', type: 'full-time', requiredSkills: ['React', 'Node.js', 'SQL', 'Java', 'JavaScript'], description: 'Build high-performance web endpoints. Demands solid database query structures and modular frontend architecture.', location: 'Pune', package: '₹7,00,000 / year' },
     { title: 'Database Administrator', type: 'full-time', requiredSkills: ['SQL', 'Oracle', 'Linux', 'Database Administration'], description: 'Perform backups, query optimizations, and scale schema updates for large transaction engines.', location: 'Mumbai', package: '₹5,50,000 / year' },
-    { title: 'Systems Analyst', type: 'full-time', requiredSkills: ['Project Management', 'Agile', 'SQL', 'Excel'], description: 'Translate customer requirements into detailed project tickets. Run sprint schedules.', location: 'Remote', package: '₹6,20,000 / year' }
+    { title: 'Systems Analyst', type: 'full-time', requiredSkills: ['Project Management', 'Agile', 'SQL', 'Excel'], description: 'Translate customer requirements into detailed project tickets. Run sprint schedules.', location: 'Remote', package: '₹6,20,000 / year' },
+    { title: 'Support Engineer Intern', type: 'internship', requiredSkills: ['Windows', 'Linux', 'SQL', 'Troubleshooting'], description: 'Support application infrastructure and debug network connection parameters.', location: 'Pune', package: '₹3,00,000 / year' },
+    { title: 'Cybersecurity Analyst', type: 'full-time', requiredSkills: ['Linux', 'Networking', 'Security', 'SIEM', 'Firewalls'], description: 'Monitor enterprise firewall alerts and log anomalies. Run security scans and audit compliance states.', location: 'Chennai', package: '₹6,80,000 / year' }
   ],
   'Infosys': [
     { title: 'System Engineer', type: 'full-time', requiredSkills: ['Java', 'Python', 'SQL', 'C++'], description: 'Configure internal business logic setups. Undergo training program in core full-stack paradigms.', location: 'Mysore', package: '₹4,00,000 / year' },
     { title: 'Power Programmer', type: 'full-time', requiredSkills: ['Spring Boot', 'Angular', 'SQL', 'Docker', 'Microservices'], description: 'Develop complex API interfaces for retail billing channels. High-level Java and docker orchestration required.', location: 'Bangalore', package: '₹9,50,000 / year' },
     { title: 'Web Developer Intern', type: 'internship', requiredSkills: ['HTML', 'CSS', 'JavaScript', 'React'], description: 'Construct internal training dashboards. Requires responsive CSS skill layouts.', location: 'Remote', package: '₹3,00,000 / year' },
-    { title: 'Network Engineer', type: 'full-time', requiredSkills: ['Networking', 'Cisco', 'Linux', 'Security'], description: 'Monitor global firewall nodes. Requires knowledge of routing protocols, secure connections, and command configurations.', location: 'Hyderabad', package: '₹5,00,000 / year' }
-  ],
-  'Accenture': [
-    { title: 'Associate Software Engineer', type: 'full-time', requiredSkills: ['SQL', 'Java', 'JavaScript', 'Python'], description: 'Deliver technical software integrations for client platforms. Clean coding structures and database design basics required.', location: 'Hyderabad', package: '₹4,50,000 / year' },
-    { title: 'Data Engineering Analyst', type: 'full-time', requiredSkills: ['Python', 'SQL', 'PySpark', 'ETL', 'Hadoop'], description: 'Build pipeline storage solutions for data warehouses. Demands deep knowledge of SQL partitions and ETL tools.', location: 'Bangalore', package: '₹8,50,000 / year' },
-    { title: 'Front-End Developer', type: 'full-time', requiredSkills: ['React', 'HTML', 'CSS', 'JavaScript'], description: 'Design frontend interfaces for commerce apps. Requires layout implementation and component testing.', location: 'Remote', package: '₹6,80,000 / year' },
-    { title: 'Cloud Support Specialist', type: 'full-time', requiredSkills: ['AWS', 'Azure', 'Linux', 'Networking'], description: 'Assist with cloud migrations and secure instance provisions. Virtualization troubleshooting capabilities required.', location: 'Mumbai', package: '₹7,20,000 / year' }
-  ],
-  'Deloitte': [
-    { title: 'Technology Consulting Analyst', type: 'full-time', requiredSkills: ['SQL', 'Excel', 'Python', 'Tableau', 'Power BI'], description: 'Support enterprise technology assessments. Analyze business performance metrics and present visualizations.', location: 'Hyderabad', package: '₹9,00,000 / year' },
-    { title: 'Cyber Security Analyst', type: 'full-time', requiredSkills: ['Cybersecurity', 'Networking', 'Linux', 'SIEM'], description: 'Identify infrastructure configuration vulnerabilities. Monitor threat alerts and network traffic anomalies.', location: 'Bangalore', package: '₹11,00,000 / year' },
-    { title: 'Risk Advisory Intern', type: 'internship', requiredSkills: ['Audit', 'Finance', 'Excel', 'SQL'], description: 'Analyze corporate financial data and operational structures for risk profiles.', location: 'Mumbai', package: '₹5,00,000 / year' },
-    { title: 'Cloud Consultant', type: 'full-time', requiredSkills: ['AWS', 'Azure', 'Terraform', 'DevOps'], description: 'Deploy infrastructure as code templates. Script container pipelines and monitor resource limits.', location: 'Remote', package: '₹14,00,000 / year' }
+    { title: 'Network Engineer', type: 'full-time', requiredSkills: ['Networking', 'Cisco', 'Linux', 'Security'], description: 'Monitor global firewall nodes. Requires knowledge of routing protocols, secure connections, and command configurations.', location: 'Hyderabad', package: '₹5,00,000 / year' },
+    { title: 'Cloud Support Specialist', type: 'full-time', requiredSkills: ['AWS', 'Azure', 'Linux', 'Networking'], description: 'Support cloud deployments and help migration programs. Solve instance access issues.', location: 'Bangalore', package: '₹6,00,000 / year' },
+    { title: 'Operations Intern', type: 'internship', requiredSkills: ['Excel', 'SQL', 'Power BI', 'Agile'], description: 'Support internal operational teams. Track resource allocation matrices and build status presentations.', location: 'Hyderabad', package: '₹3,20,000 / year' }
   ]
 };
 
@@ -245,12 +227,25 @@ const cleanData = async () => {
 const seedData = async () => {
   console.log('Starting demo data seeding...');
 
+  // Track counts of actually inserted documents
+  const stats = {
+    users: 0,
+    recruiters: 0,
+    companies: 0,
+    jobs: 0,
+    applications: 0,
+    notifications: 0,
+    resumeAnalyses: 0,
+    studentProfiles: 0
+  };
+
   // 1. Seed Admin
   let admin = await User.findOne({ email: ADMIN_DATA.email });
   if (!admin) {
     admin = new User(ADMIN_DATA);
     await admin.save();
     console.log(`+ Seeded Admin: ${admin.email}`);
+    stats.users++;
   } else {
     console.log(`~ Admin already exists: ${admin.email}`);
   }
@@ -268,6 +263,8 @@ const seedData = async () => {
       });
       await recruiter.save();
       console.log(`+ Seeded Recruiter: ${recruiter.email}`);
+      stats.users++;
+      stats.recruiters++;
     } else {
       console.log(`~ Recruiter already exists: ${recruiter.email}`);
     }
@@ -283,6 +280,7 @@ const seedData = async () => {
       });
       await company.save();
       console.log(`  + Seeded Company profile for: ${rData.companyName}`);
+      stats.companies++;
     } else {
       console.log(`  ~ Company profile already exists for: ${rData.companyName}`);
     }
@@ -319,6 +317,7 @@ const seedData = async () => {
         });
         await job.save();
         console.log(`    + Seeded Job: "${jData.title}" under ${companyName} (${status})`);
+        stats.jobs++;
       } else {
         console.log(`    ~ Job already exists: "${jData.title}" under ${companyName}`);
       }
@@ -339,6 +338,7 @@ const seedData = async () => {
       });
       await student.save();
       console.log(`+ Seeded Student: ${student.email}`);
+      stats.users++;
     } else {
       console.log(`~ Student already exists: ${student.email}`);
     }
@@ -379,6 +379,7 @@ const seedData = async () => {
       });
       await resumeAnalysis.save();
       console.log(`  + Seeded Resume Analysis for: ${sData.name} (Score: ${score}%)`);
+      stats.resumeAnalyses++;
     } else {
       console.log(`  ~ Resume Analysis already exists for: ${sData.name}`);
     }
@@ -398,6 +399,7 @@ const seedData = async () => {
       });
       await profile.save();
       console.log(`  + Seeded Student Profile for: ${sData.name}`);
+      stats.studentProfiles++;
     } else {
       // Sync profile fields if not synced
       let modified = false;
@@ -448,7 +450,7 @@ const seedData = async () => {
 
       // Pick random jobs
       const shuffled = [...approvedJobs].sort(() => 0.5 - Math.random());
-      const selectedJobs = shuffled.slice(0, targetAppsCount - existingAppsCount);
+      const selectedJobs = shuffled.slice(0, targetAppsCount);
 
       for (const job of selectedJobs) {
         // Calculate match score
@@ -470,6 +472,7 @@ const seedData = async () => {
           });
           await app.save();
           console.log(`    + Student ${student.user.name} applied to "${job.title}" (Score: ${score}%, Status: ${status})`);
+          stats.applications++;
         } catch (err) {
           if (err.code === 11000) {
             // Duplicate index studentId + jobId
@@ -501,6 +504,7 @@ const seedData = async () => {
         message: `New job match found: "${randomJob.title}" with a match score of ${matchScore}%.`,
         read: false
       });
+      stats.notifications++;
     }
 
     // Add 1 status change notification
@@ -510,11 +514,24 @@ const seedData = async () => {
       message: 'Your resume feedback report has been generated successfully.',
       read: true
     });
+    stats.notifications++;
 
     console.log(`    + Seeded Notifications for: ${student.user.name}`);
   }
 
-  console.log('Demo data seeding completed successfully!');
+  console.log('\n======================================');
+  console.log('       SEEDING SUMMARY RESULTS');
+  console.log('======================================');
+  console.log(`Inserted Users:             ${stats.users}`);
+  console.log(`  - Recruiters:             ${stats.recruiters}`);
+  console.log(`  - Students:               ${stats.users - stats.recruiters - (admin ? 0 : 1)}`);
+  console.log(`Inserted Companies:         ${stats.companies}`);
+  console.log(`Inserted Jobs:              ${stats.jobs}`);
+  console.log(`Inserted Applications:      ${stats.applications}`);
+  console.log(`Inserted Notifications:     ${stats.notifications}`);
+  console.log(`Inserted Resume Analyses:   ${stats.resumeAnalyses}`);
+  console.log(`Inserted Student Profiles:  ${stats.studentProfiles}`);
+  console.log('======================================\n');
 };
 
 const run = async () => {
