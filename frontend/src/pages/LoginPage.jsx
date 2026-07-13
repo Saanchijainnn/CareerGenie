@@ -63,15 +63,15 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="bg-slate-950 text-white min-h-[calc(100vh-4rem)] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-md w-full space-y-8 bg-slate-900 border border-slate-800 p-8 rounded-2xl shadow-xl">
+    <div className="bg-vanilla text-dark-text min-h-[calc(100vh-4rem)] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8 animate-fade-in">
+      <div className="max-w-md w-full space-y-8 bg-white border border-sage/25 p-10 rounded-[20px] shadow-sm animate-slide-up">
         <div>
-          <h2 className="text-center text-3xl font-extrabold bg-gradient-to-r from-blue-400 to-indigo-400 bg-clip-text text-transparent">
+          <h2 className="text-center text-3xl font-extrabold text-bloodstone">
             Log in to CareerGenie
           </h2>
-          <p className="mt-2 text-center text-sm text-slate-400">
+          <p className="mt-2 text-center text-sm text-muted-text">
             Or{' '}
-            <Link to="/signup" className="font-medium text-blue-400 hover:text-blue-300">
+            <Link to="/signup" className="font-semibold text-bloodstone hover:underline">
               create a new account
             </Link>
           </p>
@@ -79,14 +79,14 @@ export default function LoginPage() {
         
         <form className="mt-8 space-y-6" onSubmit={handleSubmit}>
           {error && (
-            <div className="bg-red-900/50 border border-red-800 text-red-205 px-4 py-2.5 rounded-lg text-sm text-red-200">
+            <div className="bg-bloodstone/10 border border-bloodstone/20 text-bloodstone px-4 py-2.5 rounded-xl text-sm">
               {error}
             </div>
           )}
           
-          <div className="rounded-md space-y-4">
+          <div className="rounded-md space-y-5">
             <div>
-              <label htmlFor="email-address" className="block text-sm font-medium text-slate-300">Email Address</label>
+              <label htmlFor="email-address" className="block text-xs font-semibold text-muted-text uppercase tracking-wider font-mono">Email Address</label>
               <input
                 id="email-address"
                 name="email"
@@ -94,13 +94,13 @@ export default function LoginPage() {
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="mt-1 w-full bg-slate-800 border border-slate-700 text-white rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                className="mt-1.5 w-full bg-vanilla/30 border border-sage/40 text-dark-text rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-bloodstone/20 focus:border-bloodstone focus:outline-none transition-all"
                 placeholder="you@college.edu"
               />
             </div>
             
             <div>
-              <label htmlFor="password" className="block text-sm font-medium text-slate-300">Password</label>
+              <label htmlFor="password" className="block text-xs font-semibold text-muted-text uppercase tracking-wider font-mono">Password</label>
               <input
                 id="password"
                 name="password"
@@ -108,7 +108,7 @@ export default function LoginPage() {
                 required
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="mt-1 w-full bg-slate-800 border border-slate-700 text-white rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                className="mt-1.5 w-full bg-vanilla/30 border border-sage/40 text-dark-text rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-bloodstone/20 focus:border-bloodstone focus:outline-none transition-all"
                 placeholder="••••••••"
               />
             </div>
@@ -118,7 +118,7 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2.5 rounded-lg shadow-lg hover:shadow-blue-500/20 transition-all text-sm flex items-center justify-center space-x-2"
+              className="w-full bg-bloodstone hover:bg-bloodstone-hover text-white font-semibold py-3 rounded-full shadow hover:shadow-md transition-all hover:-translate-y-0.5 duration-200 text-sm flex items-center justify-center space-x-2"
             >
               {loading ? (
                 <>
@@ -132,24 +132,24 @@ export default function LoginPage() {
           </div>
         </form>
 
-        <div className="border-t border-slate-800 pt-6">
-          <p className="text-center text-xs text-slate-500 mb-4 font-mono">QUICK DEVELOPER LOGINS (SEED ACCOUNTS)</p>
-          <div className="grid grid-cols-3 gap-2">
+        <div className="border-t border-sage/20 pt-8">
+          <p className="text-center text-[10px] text-muted-text mb-4 font-mono font-bold tracking-wider">QUICK DEVELOPER LOGINS (SEED ACCOUNTS)</p>
+          <div className="grid grid-cols-3 gap-2.5">
             <button
               onClick={() => handleQuickLogin('student')}
-              className="bg-slate-850 hover:bg-slate-800 border border-slate-800 text-slate-300 rounded py-1.5 text-xs transition-colors"
+              className="bg-transparent hover:bg-sage/10 border border-sage/45 text-bloodstone text-xs font-semibold rounded-full py-2 transition-all hover:-translate-y-0.5"
             >
               Student
             </button>
             <button
               onClick={() => handleQuickLogin('recruiter')}
-              className="bg-slate-850 hover:bg-slate-800 border border-slate-800 text-slate-300 rounded py-1.5 text-xs transition-colors"
+              className="bg-transparent hover:bg-sage/10 border border-sage/45 text-bloodstone text-xs font-semibold rounded-full py-2 transition-all hover:-translate-y-0.5"
             >
               Recruiter
             </button>
             <button
               onClick={() => handleQuickLogin('admin')}
-              className="bg-slate-850 hover:bg-slate-800 border border-slate-800 text-slate-300 rounded py-1.5 text-xs transition-colors"
+              className="bg-transparent hover:bg-sage/10 border border-sage/45 text-bloodstone text-xs font-semibold rounded-full py-2 transition-all hover:-translate-y-0.5"
             >
               Admin
             </button>

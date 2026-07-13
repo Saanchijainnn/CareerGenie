@@ -87,22 +87,22 @@ export default function ResumeUpload() {
   };
 
   return (
-    <div className="bg-slate-950 text-white min-h-[calc(100vh-4rem)] py-8 px-4 sm:px-6 lg:px-8 flex items-center justify-center">
-      <div className="max-w-3xl w-full space-y-8 bg-slate-900 border border-slate-800 p-8 rounded-2xl shadow-xl">
+    <div className="bg-vanilla text-dark-text min-h-[calc(100vh-4rem)] py-12 px-4 sm:px-6 lg:px-8 flex items-center justify-center animate-fade-in">
+      <div className="max-w-3xl w-full space-y-8 bg-white border border-sage/25 p-10 rounded-[20px] shadow-sm animate-slide-up">
         <div className="text-center">
-          <h1 className="text-3xl font-extrabold bg-gradient-to-r from-blue-400 to-teal-400 bg-clip-text text-transparent">
+          <h1 className="text-3xl font-extrabold text-bloodstone">
             AI Resume Analyzer & Feedback
           </h1>
-          <p className="text-slate-400 text-sm mt-2">
+          <p className="text-muted-text text-sm mt-2">
             Upload your resume in PDF format to get actionable optimization tips and match scores.
           </p>
         </div>
 
         {/* Drag and Drop Zone */}
-        <div className="border-2 border-dashed border-slate-800 rounded-xl p-8 text-center bg-slate-950/40 hover:bg-slate-950/60 transition-colors flex flex-col items-center">
+        <div className="border-2 border-dashed border-sage/35 rounded-2xl p-10 text-center bg-vanilla/20 hover:bg-vanilla/35 transition-colors flex flex-col items-center">
           <div className="text-4xl mb-4">📄</div>
-          <span className="text-sm font-semibold mb-2">Drag and drop your PDF here</span>
-          <span className="text-xs text-slate-500 mb-4">Supporting PDF up to 5MB</span>
+          <span className="text-sm font-semibold text-bloodstone mb-2">Drag and drop your PDF here</span>
+          <span className="text-xs text-muted-text mb-4">Supporting PDF up to 5MB</span>
           
           <input
             id="file-upload"
@@ -113,20 +113,20 @@ export default function ResumeUpload() {
           />
           <label
             htmlFor="file-upload"
-            className="bg-slate-900 border border-slate-800 px-4 py-2 rounded-lg text-sm font-semibold hover:bg-slate-850 cursor-pointer transition-colors"
+            className="bg-white border border-sage/40 px-5 py-2.5 rounded-full text-xs font-semibold hover:bg-vanilla cursor-pointer transition-all text-bloodstone shadow-sm"
           >
             Select PDF
           </label>
           
           {fileName && (
-            <div className="mt-4 text-xs text-slate-350 bg-slate-950 px-3 py-1.5 rounded border border-slate-800 flex items-center gap-2">
-              <span className="text-teal-400">✓</span> {fileName}
+            <div className="mt-4 text-xs text-bloodstone bg-sage/20 px-4 py-2 rounded-full border border-sage/35 flex items-center gap-2 font-semibold animate-fade-in">
+              <span className="text-bloodstone">✓</span> {fileName}
             </div>
           )}
         </div>
 
         {error && (
-          <div className="bg-red-900/50 border border-red-800 text-red-200 px-4 py-2.5 rounded-lg text-sm">
+          <div className="bg-bloodstone/10 border border-bloodstone/20 text-bloodstone px-4 py-2.5 rounded-xl text-sm">
             {error}
           </div>
         )}
@@ -134,10 +134,10 @@ export default function ResumeUpload() {
         <button
           onClick={handleUpload}
           disabled={!file || analyzing}
-          className={`w-full py-3 rounded-xl text-sm font-semibold transition-all shadow-lg ${
+          className={`w-full py-3.5 rounded-full text-sm font-semibold transition-all shadow ${
             !file || analyzing
-              ? 'bg-slate-800 text-slate-500 cursor-not-allowed border border-slate-850'
-              : 'bg-blue-600 hover:bg-blue-700 text-white hover:shadow-blue-500/20'
+              ? 'bg-vanilla border border-sage/20 text-muted-text/50 cursor-not-allowed shadow-none'
+              : 'bg-bloodstone hover:bg-bloodstone-hover text-white hover:shadow-md hover:-translate-y-0.5 duration-200'
           }`}
         >
           {analyzing ? 'Analyzing Resume via NLP Models...' : 'Analyze Resume'}
@@ -146,37 +146,37 @@ export default function ResumeUpload() {
         {/* Processing State */}
         {analyzing && (
           <div className="space-y-4 py-4 text-center">
-            <div className="h-2 w-full bg-slate-800 rounded overflow-hidden">
-              <div className="h-full bg-gradient-to-r from-blue-500 to-teal-500 rounded animate-[pulse_1.5s_infinite]" style={{ width: '80%' }}></div>
+            <div className="h-2 w-full bg-vanilla rounded-full overflow-hidden">
+              <div className="h-full bg-bloodstone rounded-full animate-[pulse_1.5s_infinite]" style={{ width: '80%' }}></div>
             </div>
-            <p className="text-xs text-slate-400 font-mono animate-pulse">{progressMsg}</p>
+            <p className="text-xs text-bloodstone font-mono font-bold animate-pulse">{progressMsg}</p>
           </div>
         )}
 
         {/* Results Presentation */}
         {analysisResult && (
-          <div className="border-t border-slate-800 pt-8 space-y-6">
-            <div className="flex flex-col sm:flex-row items-center gap-6 justify-between bg-slate-950 p-6 rounded-xl border border-slate-800 shadow-md">
+          <div className="border-t border-sage/20 pt-8 space-y-6 animate-slide-up">
+            <div className="flex flex-col sm:flex-row items-center gap-6 justify-between bg-vanilla/25 p-6 rounded-xl border border-sage/25 shadow-sm">
               <div>
-                <h3 className="text-lg font-bold">Analysis Complete!</h3>
-                <p className="text-xs text-slate-400 mt-1">
+                <h3 className="text-lg font-extrabold text-bloodstone">Analysis Complete!</h3>
+                <p className="text-xs text-muted-text mt-1">
                   We parsed your profile. Your skills are now updated on CareerGenie.
                 </p>
               </div>
               <div className="flex items-center gap-4">
-                <span className="text-xs text-slate-450">AI Score:</span>
-                <span className="text-3xl font-extrabold text-teal-400 bg-teal-500/10 border border-teal-500/25 px-4 py-2 rounded-xl">
+                <span className="text-xs text-muted-text">AI Score:</span>
+                <span className="text-3xl font-extrabold text-bloodstone bg-sage/25 border border-sage/35 px-4 py-2 rounded-xl font-mono">
                   {analysisResult.score}/100
                 </span>
               </div>
             </div>
 
-            <div className="space-y-4">
+            <div className="space-y-5">
               <div>
-                <h4 className="text-sm font-semibold text-teal-400 mb-2 flex items-center gap-2">
+                <h4 className="text-sm font-bold text-bloodstone mb-2 flex items-center gap-2">
                   <span className="text-base">✓</span> Strengths Identified
                 </h4>
-                <ul className="text-xs text-slate-300 space-y-2 list-disc pl-5">
+                <ul className="text-xs text-dark-text space-y-2 list-disc pl-5">
                   {analysisResult.strengths && analysisResult.strengths.length > 0 ? (
                     analysisResult.strengths.map((str, idx) => <li key={idx}>{str}</li>)
                   ) : (
@@ -186,10 +186,10 @@ export default function ResumeUpload() {
               </div>
 
               <div>
-                <h4 className="text-sm font-semibold text-amber-400 mb-2 flex items-center gap-2">
+                <h4 className="text-sm font-bold text-bloodstone/80 mb-2 flex items-center gap-2">
                   <span className="text-base">⚠</span> Gaps & Suggestions
                 </h4>
-                <ul className="text-xs text-slate-300 space-y-2 list-disc pl-5">
+                <ul className="text-xs text-dark-text space-y-2 list-disc pl-5">
                   {analysisResult.gaps && analysisResult.gaps.length > 0 ? (
                     analysisResult.gaps.map((gap, idx) => <li key={idx}>{gap}</li>)
                   ) : (
@@ -200,10 +200,10 @@ export default function ResumeUpload() {
 
               {analysisResult.extractedSkills && analysisResult.extractedSkills.length > 0 && (
                 <div>
-                  <h4 className="text-sm font-semibold text-blue-400 mb-2">Parsed Skills Extracted</h4>
+                  <h4 className="text-sm font-extrabold text-bloodstone mb-2">Parsed Skills Extracted</h4>
                   <div className="flex flex-wrap gap-1.5">
                     {analysisResult.extractedSkills.map((skill, idx) => (
-                      <span key={idx} className="bg-slate-800 text-slate-300 text-xs px-2.5 py-1 rounded border border-slate-700 font-mono">
+                      <span key={idx} className="bg-vanilla text-bloodstone text-xs px-2.5 py-1.5 rounded border border-sage/25 font-mono font-semibold uppercase">
                         {skill}
                       </span>
                     ))}
@@ -213,10 +213,10 @@ export default function ResumeUpload() {
 
               {analysisResult.keywordSuggestions && analysisResult.keywordSuggestions.length > 0 && (
                 <div>
-                  <h4 className="text-sm font-semibold text-blue-450 mb-2">Keyword Optimization Suggestions</h4>
+                  <h4 className="text-sm font-extrabold text-bloodstone/80 mb-2">Keyword Optimization Suggestions</h4>
                   <div className="flex flex-wrap gap-1.5">
                     {analysisResult.keywordSuggestions.map((kw, idx) => (
-                      <span key={idx} className="bg-slate-900 text-blue-400 border border-blue-900/30 text-xs px-2.5 py-1 rounded-full font-mono">
+                      <span key={idx} className="bg-sage/15 text-bloodstone border border-sage/30 text-xs px-3 py-1.5 rounded-full font-mono font-bold">
                         + {kw}
                       </span>
                     ))}
@@ -224,8 +224,8 @@ export default function ResumeUpload() {
                 </div>
               )}
 
-              <div className="pt-4 flex justify-between gap-4 border-t border-slate-850">
-                <Link to="/dashboard/student" className="text-xs text-blue-450 hover:underline">
+              <div className="pt-4 flex justify-between gap-4 border-t border-sage/10">
+                <Link to="/dashboard/student" className="text-xs text-bloodstone font-bold hover:underline">
                   ← Back to Dashboard
                 </Link>
                 {analysisResult.status === 'completed' && (
@@ -233,7 +233,7 @@ export default function ResumeUpload() {
                     href={`http://localhost:5000/api/v1/resume/analysis/${analysisResult.analysisId || analysisResult.id || analysisResult._id}/report`}
                     target="_blank" 
                     rel="noreferrer"
-                    className="text-xs font-semibold text-teal-400 hover:underline"
+                    className="text-xs font-bold text-bloodstone hover:underline"
                   >
                     Download PDF Feedback Report
                   </a>

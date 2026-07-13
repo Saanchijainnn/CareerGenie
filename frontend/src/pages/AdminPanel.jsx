@@ -101,48 +101,48 @@ export default function AdminPanel() {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center min-h-[calc(100vh-4rem)] bg-slate-950 text-white">
+      <div className="flex items-center justify-center min-h-[calc(100vh-4rem)] bg-vanilla text-dark-text animate-fade-in">
         <div className="flex flex-col items-center space-y-4">
-          <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-blue-500"></div>
-          <p className="text-slate-400 text-sm">Loading Administration Oversight Panel...</p>
+          <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-bloodstone"></div>
+          <p className="text-muted-text text-sm">Loading Administration Oversight Panel...</p>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="bg-slate-950 text-white min-h-[calc(100vh-4rem)] py-8 px-4 sm:px-6 lg:px-8">
+    <div className="bg-vanilla text-dark-text min-h-[calc(100vh-4rem)] py-12 px-4 sm:px-6 lg:px-8 animate-fade-in">
       <div className="max-w-7xl mx-auto space-y-8">
         <div>
-          <h1 className="text-3xl font-extrabold tracking-tight">Admin Oversight Panel</h1>
-          <p className="text-slate-400 text-sm">Platform administration, user management, and job posting moderation queue.</p>
+          <h1 className="text-3xl font-extrabold tracking-tight text-bloodstone">Admin Oversight Panel</h1>
+          <p className="text-muted-text text-sm">Platform administration, user management, and job posting moderation queue.</p>
         </div>
 
         {error && (
-          <div className="bg-red-900/50 border border-red-800 text-red-200 px-4 py-2.5 rounded-lg text-sm">
+          <div className="bg-bloodstone/10 border border-bloodstone/20 text-bloodstone px-4 py-2.5 rounded-xl text-sm">
             {error}
           </div>
         )}
 
         {/* Platform Analytics */}
         <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-          <div className="bg-slate-900 border border-slate-800 p-5 rounded-xl shadow-md">
-            <span className="text-[10px] text-slate-450 font-mono font-bold">TOTAL USERS</span>
-            <div className="text-2xl font-bold mt-1">{analytics.totalUsers}</div>
+          <div className="bg-white border border-sage/20 p-6 rounded-2xl shadow-sm animate-slide-up">
+            <span className="text-[10px] text-muted-text font-mono font-bold tracking-wider uppercase">TOTAL USERS</span>
+            <div className="text-3xl font-extrabold mt-1 text-bloodstone font-mono">{analytics.totalUsers}</div>
           </div>
-          <div className="bg-slate-900 border border-slate-800 p-5 rounded-xl shadow-md">
-            <span className="text-[10px] text-slate-450 font-mono font-bold">TOTAL JOBS POSTED</span>
-            <div className="text-2xl font-bold mt-1">{analytics.totalJobs}</div>
+          <div className="bg-white border border-sage/20 p-6 rounded-2xl shadow-sm animate-slide-up">
+            <span className="text-[10px] text-muted-text font-mono font-bold tracking-wider uppercase">TOTAL JOBS POSTED</span>
+            <div className="text-3xl font-extrabold mt-1 text-bloodstone font-mono">{analytics.totalJobs}</div>
           </div>
-          <div className="bg-slate-900 border border-slate-800 p-5 rounded-xl shadow-md">
-            <span className="text-[10px] text-slate-455 font-mono font-bold">PENDING APPROVALS</span>
-            <div className={`text-2xl font-bold mt-1 ${pendingJobs.length > 0 ? 'text-amber-400' : ''}`}>
+          <div className="bg-white border border-sage/20 p-6 rounded-2xl shadow-sm animate-slide-up">
+            <span className="text-[10px] text-muted-text font-mono font-bold tracking-wider uppercase">PENDING APPROVALS</span>
+            <div className={`text-3xl font-extrabold mt-1 font-mono ${pendingJobs.length > 0 ? 'text-bloodstone animate-pulse font-bold' : 'text-bloodstone/70'}`}>
               {pendingJobs.length}
             </div>
           </div>
-          <div className="bg-slate-900 border border-slate-800 p-5 rounded-xl shadow-md">
-            <span className="text-[10px] text-slate-450 font-mono font-bold">AVG PLACEMENT MATCH SCORE</span>
-            <div className="text-2xl font-bold mt-1 text-teal-400">{analytics.avgMatchScore}%</div>
+          <div className="bg-white border border-sage/20 p-6 rounded-2xl shadow-sm animate-slide-up">
+            <span className="text-[10px] text-muted-text font-mono font-bold tracking-wider uppercase">AVG MATCH SCORE</span>
+            <div className="text-3xl font-extrabold mt-1 text-bloodstone font-mono">{analytics.avgMatchScore}%</div>
           </div>
         </div>
 
@@ -150,15 +150,15 @@ export default function AdminPanel() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           
           {/* User Management Section */}
-          <div className="lg:col-span-2 bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-4 shadow-lg">
+          <div className="lg:col-span-2 bg-white border border-sage/20 rounded-[20px] p-8 shadow-sm space-y-4 animate-slide-up">
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-              <h2 className="text-lg font-bold">User Database Accounts</h2>
+              <h2 className="text-lg font-extrabold text-bloodstone">User Database Accounts</h2>
               
               <div className="flex flex-wrap gap-2">
                 <select
                   value={roleFilter}
                   onChange={(e) => setRoleFilter(e.target.value)}
-                  className="bg-slate-950 border border-slate-800 text-xs rounded px-2.5 py-1.5 outline-none focus:ring-1 focus:ring-blue-500"
+                  className="bg-vanilla/30 border border-sage/40 text-xs rounded-xl px-3 py-2 outline-none text-dark-text focus:border-bloodstone transition-all"
                 >
                   <option value="">All Roles</option>
                   <option value="student">Student</option>
@@ -169,7 +169,7 @@ export default function AdminPanel() {
                 <select
                   value={statusFilter}
                   onChange={(e) => setStatusFilter(e.target.value)}
-                  className="bg-slate-950 border border-slate-800 text-xs rounded px-2.5 py-1.5 outline-none focus:ring-1 focus:ring-blue-500"
+                  className="bg-vanilla/30 border border-sage/40 text-xs rounded-xl px-3 py-2 outline-none text-dark-text focus:border-bloodstone transition-all"
                 >
                   <option value="">All Statuses</option>
                   <option value="active">Active</option>
@@ -179,8 +179,8 @@ export default function AdminPanel() {
             </div>
 
             <div className="overflow-x-auto">
-              <table className="w-full text-left text-xs text-slate-350">
-                <thead className="bg-slate-950 text-slate-400 font-mono uppercase">
+              <table className="w-full text-left text-xs text-dark-text">
+                <thead className="bg-vanilla text-bloodstone font-mono font-bold uppercase">
                   <tr>
                     <th className="p-3">Name</th>
                     <th className="p-3">Role</th>
@@ -189,18 +189,18 @@ export default function AdminPanel() {
                     <th className="p-3">Action</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-800">
+                <tbody className="divide-y divide-sage/10">
                   {users.length > 0 ? (
                     users.map((u) => (
-                      <tr key={u.id || u._id} className="hover:bg-slate-850/50">
-                        <td className="p-3 font-semibold text-white">{u.name}</td>
-                        <td className="p-3 capitalize font-mono text-[10px] text-blue-450">{u.role}</td>
-                        <td className="p-3">{u.email}</td>
+                      <tr key={u.id || u._id} className="hover:bg-vanilla/20">
+                        <td className="p-3 font-semibold text-bloodstone">{u.name}</td>
+                        <td className="p-3 capitalize font-mono text-[10px] text-bloodstone/70 font-semibold">{u.role}</td>
+                        <td className="p-3 text-muted-text font-mono">{u.email}</td>
                         <td className="p-3">
-                          <span className={`px-2 py-0.5 rounded-full text-[10px] font-semibold border ${
+                          <span className={`px-2.5 py-1 rounded-full text-[9px] font-bold uppercase tracking-wider font-mono ${
                             u.status === 'active' 
-                              ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20' 
-                              : 'bg-red-500/10 text-red-400 border-red-500/20'
+                              ? 'bg-sage/25 text-bloodstone' 
+                              : 'bg-bloodstone/10 text-bloodstone'
                           }`}>
                             {u.status}
                           </span>
@@ -209,8 +209,8 @@ export default function AdminPanel() {
                           <button
                             disabled={actionLoading || u.id === 'mock-admin-id'}
                             onClick={() => handleToggleUserStatus(u.id || u._id, u.status)}
-                            className={`font-semibold hover:underline text-[10px] ${
-                              u.status === 'active' ? 'text-red-400' : 'text-emerald-400'
+                            className={`font-bold hover:underline text-[10px] ${
+                              u.status === 'active' ? 'text-bloodstone/80' : 'text-bloodstone'
                             } ${u.id === 'mock-admin-id' ? 'opacity-30 cursor-not-allowed' : ''}`}
                           >
                             {u.status === 'active' ? 'Suspend' : 'Activate'}
@@ -220,7 +220,7 @@ export default function AdminPanel() {
                     ))
                   ) : (
                     <tr>
-                      <td colSpan="5" className="p-3 text-center text-slate-550 font-mono">
+                      <td colSpan="5" className="p-3 text-center text-muted-text/50 font-mono">
                         No user records found.
                       </td>
                     </tr>
@@ -231,28 +231,28 @@ export default function AdminPanel() {
           </div>
 
           {/* Job Approval Queue */}
-          <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-4 shadow-lg">
-            <h2 className="text-lg font-bold">Moderation Queue</h2>
+          <div className="bg-white border border-sage/20 rounded-[20px] p-8 shadow-sm space-y-4 animate-slide-up">
+            <h2 className="text-lg font-extrabold text-bloodstone">Moderation Queue</h2>
             <div className="space-y-4">
               {pendingJobs.length > 0 ? (
                 pendingJobs.map((job) => (
-                  <div key={job.id || job._id} className="bg-slate-950 p-4 rounded-xl border border-slate-850 space-y-3">
+                  <div key={job.id || job._id} className="bg-vanilla/25 p-5 rounded-xl border border-sage/20 shadow-sm hover:border-sage/45 transition-all space-y-3">
                     <div>
-                      <h4 className="text-sm font-semibold">{job.title}</h4>
-                      <p className="text-[10px] text-slate-400">{job.recruiter}</p>
+                      <h4 className="text-sm font-extrabold text-bloodstone">{job.title}</h4>
+                      <p className="text-[10px] text-muted-text font-mono font-semibold">{job.recruiter}</p>
                     </div>
                     <div className="flex gap-2 justify-end">
                       <button
                         disabled={actionLoading}
                         onClick={() => handleApproveJob(job.id || job._id)}
-                        className="bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-1 rounded text-[10px] font-semibold transition-colors"
+                        className="bg-bloodstone hover:bg-bloodstone-hover text-white text-[10px] font-bold px-4 py-2 rounded-full shadow hover:shadow-md transition-all"
                       >
                         Approve
                       </button>
                       <button
                         disabled={actionLoading}
                         onClick={() => handleRejectJob(job.id || job._id)}
-                        className="bg-red-650 hover:bg-red-750 text-white px-3 py-1 rounded text-[10px] font-semibold transition-colors"
+                        className="bg-transparent border border-sage/40 hover:bg-sage/10 text-bloodstone text-[10px] font-bold px-4 py-2 rounded-full transition-all"
                       >
                         Reject
                       </button>
@@ -260,7 +260,7 @@ export default function AdminPanel() {
                   </div>
                 ))
               ) : (
-                <div className="text-center py-8 bg-slate-950/40 rounded-xl border border-slate-855 text-slate-500 text-xs font-mono">
+                <div className="text-center py-8 bg-vanilla/25 rounded-xl border border-sage/20 text-muted-text text-xs font-mono">
                   Moderation queue clean!
                 </div>
               )}

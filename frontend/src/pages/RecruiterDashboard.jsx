@@ -134,24 +134,24 @@ export default function RecruiterDashboard() {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center min-h-[calc(100vh-4rem)] bg-slate-950 text-white">
+      <div className="flex items-center justify-center min-h-[calc(100vh-4rem)] bg-vanilla text-dark-text animate-fade-in">
         <div className="flex flex-col items-center space-y-4">
-          <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-blue-500"></div>
-          <p className="text-slate-400 text-sm">Loading Recruiter Panel...</p>
+          <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-bloodstone"></div>
+          <p className="text-muted-text text-sm">Loading Recruiter Panel...</p>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="bg-slate-950 text-white min-h-[calc(100vh-4rem)] py-8 px-4 sm:px-6 lg:px-8">
+    <div className="bg-vanilla text-dark-text min-h-[calc(100vh-4rem)] py-12 px-4 sm:px-6 lg:px-8 animate-fade-in">
       <div className="max-w-7xl mx-auto space-y-8">
         
         {/* Header */}
-        <header className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-slate-900 pb-6">
+        <header className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-sage/20 pb-6">
           <div>
-            <h1 className="text-3xl font-extrabold tracking-tight">Recruiter Dashboard</h1>
-            <p className="text-slate-400 text-sm">Post job openings, track applicants, and review AI-ranked candidate scores.</p>
+            <h1 className="text-3xl font-extrabold tracking-tight text-bloodstone">Recruiter Dashboard</h1>
+            <p className="text-muted-text text-sm">Post job openings, track applicants, and review AI-ranked candidate scores.</p>
           </div>
           <div>
             <button 
@@ -159,7 +159,7 @@ export default function RecruiterDashboard() {
                 setShowPostForm(!showPostForm);
                 setSelectedJob(null);
               }}
-              className="bg-blue-600 hover:bg-blue-750 text-white px-4 py-2 rounded-lg text-sm font-semibold transition-colors shadow-md"
+              className="bg-bloodstone hover:bg-bloodstone-hover text-white px-5 py-2.5 rounded-full text-xs font-semibold transition-colors shadow hover:shadow-md hover:-translate-y-0.5"
             >
               {showPostForm ? 'Close Post Form' : '+ Post New Job'}
             </button>
@@ -167,23 +167,23 @@ export default function RecruiterDashboard() {
         </header>
 
         {error && (
-          <div className="bg-red-900/50 border border-red-800 text-red-200 px-4 py-2.5 rounded-lg text-sm">
+          <div className="bg-bloodstone/10 border border-bloodstone/20 text-bloodstone px-4 py-2.5 rounded-xl text-sm animate-fade-in">
             {error}
           </div>
         )}
 
         {/* Post Job Form */}
         {showPostForm && (
-          <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-lg max-w-2xl mx-auto space-y-4">
-            <h2 className="text-xl font-bold">Post a Campus Vacancy</h2>
+          <div className="bg-white border border-sage/20 rounded-[20px] p-8 shadow-sm max-w-2xl mx-auto space-y-4 animate-slide-up">
+            <h2 className="text-xl font-extrabold text-bloodstone">Post a Campus Vacancy</h2>
             
             {formError && (
-              <div className="bg-red-900/50 border border-red-800 text-red-200 px-4 py-2 rounded text-sm">
+              <div className="bg-bloodstone/10 border border-bloodstone/20 text-bloodstone px-4 py-2 rounded-xl text-sm">
                 {formError}
               </div>
             )}
             {successMsg && (
-              <div className="bg-green-900/50 border border-green-800 text-green-200 px-4 py-2 rounded text-sm">
+              <div className="bg-sage/20 border border-sage text-bloodstone px-4 py-2 rounded-xl text-sm font-semibold">
                 {successMsg}
               </div>
             )}
@@ -191,7 +191,7 @@ export default function RecruiterDashboard() {
             <form onSubmit={handlePostJob} className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label htmlFor="job-title" className="block text-xs font-semibold text-slate-400 uppercase font-mono">Job Title</label>
+                  <label htmlFor="job-title" className="block text-xs font-bold text-muted-text uppercase tracking-wider font-mono">Job Title</label>
                   <input
                     id="job-title"
                     type="text"
@@ -199,16 +199,16 @@ export default function RecruiterDashboard() {
                     value={newTitle}
                     onChange={(e) => setNewTitle(e.target.value)}
                     placeholder="e.g. Software Dev Intern"
-                    className="mt-1 w-full bg-slate-950 border border-slate-800 text-white rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-blue-500 focus:outline-none"
+                    className="mt-1.5 w-full bg-vanilla/25 border border-sage/40 text-dark-text rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-bloodstone/20 focus:border-bloodstone focus:outline-none transition-all"
                   />
                 </div>
                 <div>
-                  <label htmlFor="job-type" className="block text-xs font-semibold text-slate-400 uppercase font-mono">Job Type</label>
+                  <label htmlFor="job-type" className="block text-xs font-bold text-muted-text uppercase tracking-wider font-mono">Job Type</label>
                   <select
                     id="job-type"
                     value={newType}
                     onChange={(e) => setNewType(e.target.value)}
-                    className="mt-1 w-full bg-slate-950 border border-slate-800 text-white rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-blue-500 focus:outline-none"
+                    className="mt-1.5 w-full bg-vanilla/25 border border-sage/40 text-dark-text rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-bloodstone/20 focus:border-bloodstone focus:outline-none transition-all"
                   >
                     <option value="full-time">Full-time</option>
                     <option value="internship">Internship</option>
@@ -218,7 +218,7 @@ export default function RecruiterDashboard() {
               </div>
 
               <div>
-                <label htmlFor="job-desc" className="block text-xs font-semibold text-slate-400 uppercase font-mono">Job Description</label>
+                <label htmlFor="job-desc" className="block text-xs font-bold text-muted-text uppercase tracking-wider font-mono">Job Description</label>
                 <textarea
                   id="job-desc"
                   rows="4"
@@ -226,13 +226,13 @@ export default function RecruiterDashboard() {
                   value={newDesc}
                   onChange={(e) => setNewDesc(e.target.value)}
                   placeholder="Outline the responsibilities, project scopes, and tech requirements..."
-                  className="mt-1 w-full bg-slate-950 border border-slate-800 text-white rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-blue-500 focus:outline-none"
+                  className="mt-1.5 w-full bg-vanilla/25 border border-sage/40 text-dark-text rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-bloodstone/20 focus:border-bloodstone focus:outline-none transition-all"
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label htmlFor="required-skills" className="block text-xs font-semibold text-slate-400 uppercase font-mono">Required Skills (Comma separated)</label>
+                  <label htmlFor="required-skills" className="block text-xs font-bold text-muted-text uppercase tracking-wider font-mono">Required Skills (Comma separated)</label>
                   <input
                     id="required-skills"
                     type="text"
@@ -240,25 +240,25 @@ export default function RecruiterDashboard() {
                     value={newSkills}
                     onChange={(e) => setNewSkills(e.target.value)}
                     placeholder="React, Node.js, SQL, Docker"
-                    className="mt-1 w-full bg-slate-950 border border-slate-800 text-white rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-blue-500 focus:outline-none"
+                    className="mt-1.5 w-full bg-vanilla/25 border border-sage/40 text-dark-text rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-bloodstone/20 focus:border-bloodstone focus:outline-none transition-all"
                   />
                 </div>
                 <div>
-                  <label htmlFor="deadline" className="block text-xs font-semibold text-slate-400 uppercase font-mono">Application Deadline</label>
+                  <label htmlFor="deadline" className="block text-xs font-bold text-muted-text uppercase tracking-wider font-mono">Application Deadline</label>
                   <input
                     id="deadline"
                     type="date"
                     required
                     value={newDeadline}
                     onChange={(e) => setNewDeadline(e.target.value)}
-                    className="mt-1 w-full bg-slate-950 border border-slate-800 text-white rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-blue-500 focus:outline-none"
+                    className="mt-1.5 w-full bg-vanilla/25 border border-sage/40 text-dark-text rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-bloodstone/20 focus:border-bloodstone focus:outline-none transition-all"
                   />
                 </div>
               </div>
 
               <button
                 type="submit"
-                className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2.5 rounded-lg transition-colors shadow-md text-sm"
+                className="w-full bg-bloodstone hover:bg-bloodstone-hover text-white font-semibold py-3 rounded-full transition-colors shadow hover:shadow-md hover:-translate-y-0.5 duration-200 text-sm"
               >
                 Post Job Openings
               </button>
@@ -270,8 +270,8 @@ export default function RecruiterDashboard() {
         {!showPostForm && (
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
             {/* Left Col: Jobs List */}
-            <div className="lg:col-span-1 bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-4 shadow-lg">
-              <h2 className="text-lg font-bold">Your Postings</h2>
+            <div className="lg:col-span-1 bg-white border border-sage/20 rounded-[20px] p-6 space-y-4 shadow-sm animate-slide-up">
+              <h2 className="text-lg font-extrabold text-bloodstone">Your Postings</h2>
               <div className="space-y-3">
                 {jobs.length > 0 ? (
                   jobs.map((job) => (
@@ -280,27 +280,27 @@ export default function RecruiterDashboard() {
                       onClick={() => handleViewApplicants(job)}
                       className={`p-4 rounded-xl border cursor-pointer transition-all space-y-2 ${
                         selectedJob?.id === job.id || selectedJob?._id === job._id
-                          ? 'bg-slate-950 border-blue-500'
-                          : 'bg-slate-950 border-slate-850 hover:border-slate-800'
+                          ? 'bg-vanilla/45 border-bloodstone shadow-sm'
+                          : 'bg-vanilla/15 border-sage/25 hover:border-sage/45'
                       }`}
                     >
                       <div className="flex justify-between items-start">
-                        <h4 className="text-sm font-bold">{job.title}</h4>
-                        <span className={`text-[10px] px-2 py-0.5 rounded-full font-semibold border ${
+                        <h4 className="text-sm font-bold text-bloodstone">{job.title}</h4>
+                        <span className={`text-[9px] px-2 py-0.5 rounded-full font-bold uppercase tracking-wider font-mono ${
                           job.status === 'approved' 
-                            ? 'bg-green-500/10 text-green-400 border-green-500/20' 
+                            ? 'bg-sage/25 text-bloodstone' 
                             : job.status === 'rejected'
-                              ? 'bg-red-500/10 text-red-400 border-red-500/20'
-                              : 'bg-slate-800 text-slate-400 border-slate-700'
+                              ? 'bg-bloodstone/10 text-bloodstone'
+                              : 'bg-vanilla text-muted-text border border-sage/25'
                         }`}>
                           {job.status.toUpperCase()}
                         </span>
                       </div>
-                      <p className="text-slate-450 text-[10px] font-mono">Type: <span className="capitalize">{job.type}</span></p>
+                      <p className="text-muted-text text-[10px] font-mono font-semibold">Type: <span className="capitalize">{job.type}</span></p>
                     </div>
                   ))
                 ) : (
-                  <div className="text-center py-8 text-xs text-slate-500 font-mono">
+                  <div className="text-center py-8 text-xs text-muted-text font-mono">
                     No jobs posted yet.
                   </div>
                 )}
@@ -310,42 +310,42 @@ export default function RecruiterDashboard() {
             {/* Right Col: Ranked Applicant Queue */}
             <div className="lg:col-span-2 space-y-6">
               {selectedJob ? (
-                <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-4 shadow-lg">
-                  <div className="flex justify-between items-center border-b border-slate-800 pb-4">
+                <div className="bg-white border border-sage/20 rounded-[20px] p-8 space-y-6 shadow-sm animate-slide-up">
+                  <div className="flex justify-between items-center border-b border-sage/10 pb-4">
                     <div>
-                      <h2 className="text-lg font-bold">Applicants for {selectedJob.title}</h2>
-                      <p className="text-xs text-slate-400">Ranked dynamically by AI vector match scores.</p>
+                      <h2 className="text-lg font-extrabold text-bloodstone">Applicants for {selectedJob.title}</h2>
+                      <p className="text-xs text-muted-text">Ranked dynamically by AI vector match scores.</p>
                     </div>
-                    <span className="bg-blue-600/10 text-blue-400 border border-blue-500/20 text-xs px-2.5 py-1 rounded-full font-mono font-bold">
+                    <span className="bg-sage/20 text-bloodstone text-xs px-3 py-1 rounded-full font-bold font-mono">
                       {applicants.length} Total
                     </span>
                   </div>
 
                   {applicantsLoading ? (
                     <div className="flex justify-center py-12">
-                      <div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-blue-500"></div>
+                      <div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-bloodstone"></div>
                     </div>
                   ) : applicants.length > 0 ? (
                     <div className="space-y-3">
                       {applicants.map((applicant) => (
-                        <div key={applicant.id || applicant._id} className="bg-slate-950 p-4 rounded-xl border border-slate-850 flex flex-col sm:flex-row justify-between sm:items-center gap-4 hover:border-slate-800 transition-all">
+                        <div key={applicant.id || applicant._id} className="bg-vanilla/25 p-5 rounded-xl border border-sage/20 flex flex-col sm:flex-row justify-between sm:items-center gap-4 hover:border-sage/45 transition-all">
                           <div className="flex items-center gap-4">
-                            <div className="h-10 w-10 bg-slate-800 rounded-full flex items-center justify-center font-bold text-slate-200">
+                            <div className="h-10 w-10 bg-sage/25 rounded-full flex items-center justify-center font-bold text-bloodstone">
                               {applicant.studentName?.charAt(0) || 'S'}
                             </div>
                             <div>
-                              <h3 className="text-sm font-semibold">{applicant.studentName}</h3>
-                              <p className="text-slate-500 text-xs font-mono">Applied: {applicant.appliedAt?.split('T')[0]}</p>
+                              <h3 className="text-sm font-extrabold text-bloodstone">{applicant.studentName}</h3>
+                              <p className="text-muted-text text-[11px] font-mono">Applied: {applicant.appliedAt?.split('T')[0]}</p>
                             </div>
                           </div>
 
                           <div className="flex items-center gap-3 justify-between sm:justify-end">
-                            <span className={`text-xs font-semibold px-2.5 py-1 rounded-full border ${
+                            <span className={`text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider font-mono ${
                               applicant.matchScore >= 80 
-                                ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20' 
+                                ? 'bg-bloodstone text-white' 
                                 : applicant.matchScore >= 50
-                                  ? 'bg-blue-500/10 text-blue-400 border-blue-500/20'
-                                  : 'bg-slate-800 text-slate-450 border-slate-700'
+                                  ? 'bg-sage/20 text-bloodstone'
+                                  : 'bg-vanilla text-muted-text border border-sage/20'
                             }`}>
                               {applicant.matchScore}% Match
                             </span>
@@ -355,7 +355,7 @@ export default function RecruiterDashboard() {
                                 value={applicant.status}
                                 disabled={actionLoading}
                                 onChange={(e) => handleStatusChange(applicant.id || applicant._id, e.target.value)}
-                                className="bg-slate-900 border border-slate-800 text-xs rounded px-2 py-1 outline-none text-slate-300 focus:ring-1 focus:ring-blue-500"
+                                className="bg-white border border-sage/40 text-xs rounded-xl px-2.5 py-1.5 outline-none text-dark-text focus:border-bloodstone focus:ring-1 focus:ring-bloodstone transition-all"
                               >
                                 <option value="applied">Applied</option>
                                 <option value="reviewed">Reviewed</option>
@@ -368,14 +368,14 @@ export default function RecruiterDashboard() {
                       ))}
                     </div>
                   ) : (
-                    <div className="text-center py-12 bg-slate-950/40 rounded-xl border border-slate-850 text-slate-500 text-xs font-mono">
+                    <div className="text-center py-12 bg-vanilla/15 rounded-xl border border-sage/20 text-muted-text text-xs font-mono">
                       No applications submitted for this vacancy yet.
                     </div>
                   )}
                 </div>
               ) : (
-                <div className="bg-slate-900/40 border border-slate-850 rounded-2xl p-12 text-center text-slate-500 text-sm h-full flex flex-col justify-center items-center space-y-2">
-                  <span>📊</span>
+                <div className="bg-white border border-sage/20 rounded-[20px] p-12 text-center text-muted-text text-sm h-full flex flex-col justify-center items-center space-y-2 shadow-sm">
+                  <span className="text-3xl">📊</span>
                   <span>Select a job posting from the left sidebar to view and rank candidates.</span>
                 </div>
               )}

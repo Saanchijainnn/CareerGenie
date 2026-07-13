@@ -37,7 +37,7 @@ export default function AppRoutes() {
   }, [dispatch]);
 
   return (
-    <div className="min-h-screen bg-slate-950 text-white flex flex-col">
+    <div className="min-h-screen bg-vanilla text-dark-text flex flex-col font-sans">
       <Navbar />
       <div className="flex-grow">
         <Routes>
@@ -81,9 +81,13 @@ export default function AppRoutes() {
           
           {/* Fallback route */}
           <Route path="*" element={
-            <div className="flex flex-col items-center justify-center min-h-[calc(100vh-4rem)]">
-              <h2 className="text-2xl font-bold">404 - Page Not Found</h2>
-              <Link to="/" className="text-blue-400 mt-2 hover:underline">Go to Home</Link>
+            <div className="flex flex-col items-center justify-center min-h-[calc(100vh-4rem)] text-center px-4 animate-slide-up">
+              <span className="text-6xl mb-4">🍂</span>
+              <h2 className="text-3xl font-extrabold text-bloodstone mb-2">404 - Page Not Found</h2>
+              <p className="text-muted-text text-sm mb-6 max-w-sm">The page you are looking for doesn't exist or has been relocated.</p>
+              <Link to="/" className="bg-bloodstone hover:bg-bloodstone-hover text-white text-sm font-semibold px-6 py-2.5 rounded-full transition-all shadow hover:-translate-y-0.5">
+                Go to Home
+              </Link>
             </div>
           } />
         </Routes>

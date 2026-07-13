@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useSelector, useDispatch } from 'react-redux';
 import { logout, loginStart, loginSuccess, loginFailure } from '../redux/authSlice.js';
@@ -9,6 +9,7 @@ export default function Navbar() {
   const location = useLocation();
   const dispatch = useDispatch();
   const { isAuthenticated, role, user } = useSelector((state) => state.auth);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const handleRoleChange = async (e) => {
     const selectedRole = e.target.value;
@@ -42,76 +43,57 @@ export default function Navbar() {
     }
   };
 
+  const navLinks = [
+    { to: '/jobs', label: 'Jobs', show: true },
+    { to: '/resume', label: 'Resume Feedback', show: isAuthenticated && role === 'student' },
+    { to: '/applications', label: 'My Applications', show: isAuthenticated && role === 'student' },
+    { to: '/dashboard/student', label: 'Student Dashboard', show: isAuthenticated && role === 'student' },
+    { to: '/dashboard/recruiter', label: 'Recruiter Dashboard', show: isAuthenticated && role === 'recruiter' },
+    { to: '/admin', label: 'Admin Panel', show: isAuthenticated && role === 'admin' }
+  ];
+
   return (
-    <nav className="bg-slate-900 text-white shadow-md">
+    <nav className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-sage/20 shadow-sm transition-all duration-300">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           {/* Logo & Brand */}
           <div className="flex items-center">
             <Link to="/" className="flex items-center space-x-2">
-              <span className="text-xl font-bold bg-gradient-to-r from-blue-400 via-teal-400 to-indigo-400 bg-clip-text text-transparent">
-                CareerGenie 🧬
+              <span className="text-xl font-extrabold tracking-tight text-bloodstone flex items-center gap-1">
+                CareerGenie <span className="text-sm">🧬</span>
               </span>
             </Link>
             
-            {/* Common Navigation Links */}
-            <div className="hidden md:block ml-10 flex items-baseline space-x-4">
-              <Link 
-                to="/jobs" 
-                className={`px-3 py-2 rounded-md text-sm font-medium transition-colors ${location.pathname.startsWith('/jobs') ? 'bg-slate-800 text-white' : 'text-slate-300 hover:bg-slate-800 hover:text-white'}`}
-              >
-                Jobs
-              </Link>
-              {isAuthenticated && role === 'student' && (
-                <>
+            {/* Desktop Navigation Links */}
+            <div className="hidden md:flex ml-10 items-center space-x-1">
+              {navLinks.filter(link => link.show).map((link) => {
+                const isActive = location.pathname === link.to || (link.to === '/jobs' && location.pathname.startsWith('/jobs'));
+                return (
                   <Link 
-                    to="/resume" 
-                    className={`px-3 py-2 rounded-md text-sm font-medium transition-colors ${location.pathname === '/resume' ? 'bg-slate-800 text-white' : 'text-slate-300 hover:bg-slate-800 hover:text-white'}`}
+                    key={link.to}
+                    to={link.to} 
+                    className={`px-4 py-2 rounded-full text-xs font-semibold transition-all duration-300 ${
+                      isActive 
+                        ? 'bg-sage/25 text-bloodstone' 
+                        : 'text-muted-text hover:text-bloodstone hover:bg-sage/10'
+                    }`}
                   >
-                    Resume Feedback
+                    {link.label}
                   </Link>
-                  <Link 
-                    to="/applications" 
-                    className={`px-3 py-2 rounded-md text-sm font-medium transition-colors ${location.pathname === '/applications' ? 'bg-slate-800 text-white' : 'text-slate-300 hover:bg-slate-800 hover:text-white'}`}
-                  >
-                    My Applications
-                  </Link>
-                  <Link 
-                    to="/dashboard/student" 
-                    className={`px-3 py-2 rounded-md text-sm font-medium transition-colors ${location.pathname === '/dashboard/student' ? 'bg-slate-800 text-white' : 'text-slate-300 hover:bg-slate-800 hover:text-white'}`}
-                  >
-                    Student Dashboard
-                  </Link>
-                </>
-              )}
-              {isAuthenticated && role === 'recruiter' && (
-                <Link 
-                  to="/dashboard/recruiter" 
-                  className={`px-3 py-2 rounded-md text-sm font-medium transition-colors ${location.pathname === '/dashboard/recruiter' ? 'bg-slate-800 text-white' : 'text-slate-300 hover:bg-slate-800 hover:text-white'}`}
-                >
-                  Recruiter Dashboard
-                </Link>
-              )}
-              {isAuthenticated && role === 'admin' && (
-                <Link 
-                  to="/admin" 
-                  className={`px-3 py-2 rounded-md text-sm font-medium transition-colors ${location.pathname === '/admin' ? 'bg-slate-800 text-white' : 'text-slate-300 hover:bg-slate-800 hover:text-white'}`}
-                >
-                  Admin Panel
-                </Link>
-              )}
+                );
+              })}
             </div>
           </div>
 
           {/* User Section & Role Switcher */}
-          <div className="flex items-center space-x-4">
+          <div className="hidden md:flex items-center space-x-4">
             <div className="flex items-center space-x-2">
-              <label htmlFor="role-selector" className="text-xs text-slate-400 font-mono hidden sm:inline">Mock Role:</label>
+              <label htmlFor="role-selector" className="text-xs text-muted-text font-mono">Mock Role:</label>
               <select
                 id="role-selector"
                 value={isAuthenticated ? role : 'guest'}
                 onChange={handleRoleChange}
-                className="bg-slate-800 text-white text-xs rounded border border-slate-700 px-2 py-1 outline-none focus:ring-1 focus:ring-blue-500"
+                className="bg-vanilla text-dark-text text-xs rounded-full border border-sage/35 px-3 py-1.5 outline-none focus:border-bloodstone focus:ring-1 focus:ring-bloodstone transition-all"
               >
                 <option value="guest">Guest (Logged Out)</option>
                 <option value="student">Student</option>
@@ -122,7 +104,7 @@ export default function Navbar() {
 
             {isAuthenticated ? (
               <div className="flex items-center space-x-3">
-                <span className="text-xs text-slate-300 hidden lg:inline font-mono">
+                <span className="text-xs text-muted-text hidden lg:inline font-mono">
                   {user?.email}
                 </span>
                 <button
@@ -130,20 +112,99 @@ export default function Navbar() {
                     dispatch(logout());
                     navigate('/');
                   }}
-                  className="bg-red-600 hover:bg-red-700 text-white px-3 py-1 rounded text-xs transition-colors"
+                  className="bg-bloodstone hover:bg-bloodstone-hover text-white px-4 py-2 rounded-full text-xs font-semibold transition-all shadow hover:shadow-md hover:-translate-y-0.5"
                 >
                   Log Out
                 </button>
               </div>
             ) : (
-              <div className="flex items-center space-x-2">
-                <Link to="/login" className="text-sm font-medium hover:text-blue-400">Log In</Link>
-                <Link to="/signup" className="bg-blue-600 hover:bg-blue-700 text-white px-3 py-1.5 rounded text-sm transition-colors">Sign Up</Link>
+              <div className="flex items-center space-x-3">
+                <Link to="/login" className="text-xs font-bold text-bloodstone hover:text-bloodstone-hover transition-colors">Log In</Link>
+                <Link to="/signup" className="bg-bloodstone hover:bg-bloodstone-hover text-white px-4 py-2 rounded-full text-xs font-semibold transition-all shadow hover:shadow-md hover:-translate-y-0.5">Sign Up</Link>
+              </div>
+            )}
+          </div>
+
+          {/* Mobile hamburger menu button */}
+          <div className="flex md:hidden items-center space-x-3">
+            {/* Quick selector is handy even on mobile, let's keep it styled */}
+            <select
+              aria-label="Select role quick login"
+              value={isAuthenticated ? role : 'guest'}
+              onChange={handleRoleChange}
+              className="bg-vanilla text-dark-text text-[10px] rounded-full border border-sage/35 px-2 py-1 outline-none"
+            >
+              <option value="guest">Guest</option>
+              <option value="student">Student</option>
+              <option value="recruiter">Recruiter</option>
+              <option value="admin">Admin</option>
+            </select>
+
+            <button
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className="text-dark-text hover:text-bloodstone focus:outline-none p-1"
+              aria-label="Toggle Menu"
+            >
+              <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                {mobileMenuOpen ? (
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
+                ) : (
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h16M4 18h16" />
+                )}
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Mobile Drawer Dropdown */}
+      {mobileMenuOpen && (
+        <div className="md:hidden bg-white border-t border-sage/20 px-4 pt-2 pb-4 space-y-2 shadow-inner animate-fade-in">
+          {navLinks.filter(link => link.show).map((link) => {
+            const isActive = location.pathname === link.to || (link.to === '/jobs' && location.pathname.startsWith('/jobs'));
+            return (
+              <Link
+                key={link.to}
+                to={link.to}
+                onClick={() => setMobileMenuOpen(false)}
+                className={`block px-3 py-2 rounded-xl text-sm font-semibold transition-all ${
+                  isActive 
+                    ? 'bg-sage/20 text-bloodstone' 
+                    : 'text-muted-text hover:text-bloodstone hover:bg-sage/10'
+                }`}
+              >
+                {link.label}
+              </Link>
+            );
+          })}
+          
+          <div className="border-t border-sage/20 pt-3 mt-2 flex flex-col space-y-2">
+            {isAuthenticated ? (
+              <>
+                <span className="text-[10px] text-muted-text font-mono px-3">
+                  {user?.email}
+                </span>
+                <button
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    dispatch(logout());
+                    navigate('/');
+                  }}
+                  className="w-full bg-bloodstone hover:bg-bloodstone-hover text-white py-2 rounded-xl text-xs font-semibold text-center transition-all"
+                >
+                  Log Out
+                </button>
+              </>
+            ) : (
+              <div className="flex items-center justify-between px-3">
+                <Link to="/login" onClick={() => setMobileMenuOpen(false)} className="text-xs font-bold text-bloodstone hover:text-bloodstone-hover">Log In</Link>
+                <Link to="/signup" onClick={() => setMobileMenuOpen(false)} className="bg-bloodstone hover:bg-bloodstone-hover text-white px-4 py-2 rounded-full text-xs font-semibold transition-all">Sign Up</Link>
               </div>
             )}
           </div>
         </div>
-      </div>
+      )}
     </nav>
   );
 }
+

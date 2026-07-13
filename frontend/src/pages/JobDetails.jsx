@@ -74,10 +74,10 @@ export default function JobDetails() {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center min-h-[calc(100vh-4rem)] bg-slate-950 text-white">
+      <div className="flex items-center justify-center min-h-[calc(100vh-4rem)] bg-vanilla text-dark-text animate-fade-in">
         <div className="flex flex-col items-center space-y-4">
-          <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-blue-500"></div>
-          <p className="text-slate-400 text-sm">Fetching job specification...</p>
+          <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-bloodstone"></div>
+          <p className="text-muted-text text-sm">Fetching job specification...</p>
         </div>
       </div>
     );
@@ -85,12 +85,12 @@ export default function JobDetails() {
 
   if (error && !job) {
     return (
-      <div className="max-w-7xl mx-auto px-4 py-8 text-center bg-slate-950 text-white min-h-[calc(100vh-4rem)] flex flex-col justify-center items-center">
-        <div className="bg-slate-900 border border-slate-800 p-8 rounded-2xl max-w-md space-y-4">
-          <div className="text-red-500 text-4xl">⚠</div>
-          <h2 className="text-xl font-bold">Failed to Load Job</h2>
-          <p className="text-slate-400 text-sm">{error}</p>
-          <Link to="/jobs" className="inline-block bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm font-semibold transition-colors">
+      <div className="max-w-7xl mx-auto px-4 py-8 text-center bg-vanilla text-dark-text min-h-[calc(100vh-4rem)] flex flex-col justify-center items-center">
+        <div className="bg-white border border-sage/25 p-8 rounded-[20px] max-w-md space-y-4 shadow-sm animate-slide-up">
+          <div className="text-bloodstone text-4xl">⚠</div>
+          <h2 className="text-xl font-extrabold text-bloodstone">Failed to Load Job</h2>
+          <p className="text-muted-text text-sm">{error}</p>
+          <Link to="/jobs" className="inline-block bg-bloodstone hover:bg-bloodstone-hover text-white px-6 py-2.5 rounded-full text-sm font-semibold transition-colors shadow">
             Back to Job Board
           </Link>
         </div>
@@ -108,44 +108,44 @@ export default function JobDetails() {
   );
 
   return (
-    <div className="bg-slate-950 text-white min-h-[calc(100vh-4rem)] py-8 px-4 sm:px-6 lg:px-8">
+    <div className="bg-vanilla text-dark-text min-h-[calc(100vh-4rem)] py-12 px-4 sm:px-6 lg:px-8 animate-fade-in">
       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-8">
         
         {/* Main Content Area */}
         <div className="lg:col-span-2 space-y-6">
-          <div className="bg-slate-900 border border-slate-800 p-6 rounded-2xl space-y-6 shadow-lg">
+          <div className="bg-white border border-sage/20 p-8 rounded-[20px] space-y-6 shadow-sm">
             
             {/* Header info */}
             <div className="flex flex-col sm:flex-row justify-between items-start gap-4">
               <div>
-                <h1 className="text-2xl md:text-3xl font-extrabold">{job?.title}</h1>
-                <p className="text-blue-450 text-sm font-semibold mt-1">
+                <h1 className="text-2xl md:text-3xl font-extrabold text-bloodstone">{job?.title}</h1>
+                <p className="text-bloodstone text-sm font-bold mt-1">
                   {job?.company || 'Apex Systems'}
                 </p>
-                <p className="text-slate-400 text-xs mt-1">
+                <p className="text-muted-text text-xs mt-1">
                   Type: <span className="capitalize">{job?.type}</span> • Deadline: {job?.deadline?.split('T')[0] || 'Flexible'}
                 </p>
               </div>
               {isAuthenticated && role === 'student' && matchScore !== null && (
-                <div className="bg-emerald-500/10 text-emerald-400 border border-emerald-500/25 px-4 py-2 rounded-xl text-center">
-                  <span className="block text-2xl font-bold">{matchScore}%</span>
-                  <span className="text-[10px] uppercase font-mono tracking-wider">AI Skill Match</span>
+                <div className="bg-sage/20 text-bloodstone border border-sage/35 px-4 py-2.5 rounded-xl text-center">
+                  <span className="block text-2xl font-bold font-mono">{matchScore}%</span>
+                  <span className="text-[9px] uppercase font-mono tracking-wider font-bold">AI Skill Match</span>
                 </div>
               )}
             </div>
 
             {/* Description */}
-            <div className="space-y-4 border-t border-slate-850 pt-6">
-              <h2 className="text-lg font-bold">About the Role</h2>
-              <p className="text-slate-350 text-sm leading-relaxed whitespace-pre-line">{job?.description}</p>
+            <div className="space-y-4 border-t border-sage/10 pt-6">
+              <h2 className="text-lg font-extrabold text-bloodstone">About the Role</h2>
+              <p className="text-dark-text text-sm leading-relaxed whitespace-pre-line">{job?.description}</p>
             </div>
 
             {/* Required Skills */}
-            <div className="space-y-3 border-t border-slate-850 pt-6">
-              <h2 className="text-lg font-bold">Required Skillset</h2>
+            <div className="space-y-3 border-t border-sage/10 pt-6">
+              <h2 className="text-lg font-extrabold text-bloodstone">Required Skillset</h2>
               <div className="flex flex-wrap gap-2">
                 {jobSkills.map((skill, idx) => (
-                  <span key={idx} className="bg-slate-950 text-slate-350 border border-slate-800 px-3 py-1 rounded-lg text-xs font-mono">
+                  <span key={idx} className="bg-vanilla text-bloodstone border border-sage/25 px-3.5 py-1.5 rounded-lg text-xs font-mono font-semibold uppercase">
                     {skill}
                   </span>
                 ))}
@@ -153,28 +153,28 @@ export default function JobDetails() {
             </div>
 
             {error && (
-              <div className="bg-red-900/50 border border-red-800 text-red-200 px-4 py-2.5 rounded-lg text-sm">
+              <div className="bg-bloodstone/10 border border-bloodstone/20 text-bloodstone px-4 py-2.5 rounded-xl text-sm">
                 {error}
               </div>
             )}
 
             {applySuccessMsg && (
-              <div className="bg-green-900/50 border border-green-800 text-green-200 px-4 py-2.5 rounded-lg text-sm">
+              <div className="bg-sage/20 border border-sage text-bloodstone px-4 py-2.5 rounded-xl text-sm font-semibold">
                 {applySuccessMsg}
               </div>
             )}
 
             {/* Apply Button */}
-            <div className="pt-4 border-t border-slate-850">
+            <div className="pt-4 border-t border-sage/10">
               {isAuthenticated ? (
                 role === 'student' ? (
                   <button
                     onClick={handleApply}
                     disabled={applied || applyLoading}
-                    className={`w-full py-3.5 rounded-xl font-semibold text-sm transition-all shadow-lg flex items-center justify-center space-x-2 ${
+                    className={`w-full py-3.5 rounded-full font-semibold text-sm transition-all shadow flex items-center justify-center space-x-2 ${
                       applied 
-                        ? 'bg-emerald-900/40 text-emerald-350 border border-emerald-800 cursor-default'
-                        : 'bg-blue-600 hover:bg-blue-700 text-white hover:shadow-blue-500/20'
+                        ? 'bg-sage/15 text-bloodstone border border-sage/30 cursor-default shadow-none'
+                        : 'bg-bloodstone hover:bg-bloodstone-hover text-white hover:shadow-md hover:-translate-y-0.5 duration-200'
                     }`}
                   >
                     {applyLoading ? (
@@ -189,14 +189,14 @@ export default function JobDetails() {
                     )}
                   </button>
                 ) : (
-                  <div className="bg-slate-950 p-4 rounded-xl border border-slate-850 text-center text-xs text-slate-400">
+                  <div className="bg-vanilla/40 p-4 rounded-xl border border-sage/30 text-center text-xs text-muted-text">
                     Only students can submit job applications. Log in as a student to apply.
                   </div>
                 )
               ) : (
-                <div className="bg-slate-950 p-4 rounded-xl border border-slate-850 text-center text-xs text-slate-400">
+                <div className="bg-vanilla/40 p-4 rounded-xl border border-sage/30 text-center text-xs text-muted-text">
                   Please{' '}
-                  <Link to="/login" className="text-blue-450 hover:underline font-semibold">
+                  <Link to="/login" className="text-bloodstone hover:underline font-bold">
                     log in
                   </Link>{' '}
                   to apply for campus openings.
@@ -211,18 +211,18 @@ export default function JobDetails() {
         <div className="space-y-6">
           {/* Similarity score analysis */}
           {isAuthenticated && role === 'student' && matchScore !== null && (
-            <div className="bg-slate-900 border border-slate-800 p-6 rounded-2xl space-y-4 shadow-lg">
-              <h2 className="text-lg font-bold">Match Summary</h2>
-              <div className="text-xs text-slate-400 space-y-3 font-mono">
-                <div className="flex justify-between">
+            <div className="bg-white border border-sage/20 p-8 rounded-[20px] space-y-4 shadow-sm">
+              <h2 className="text-lg font-extrabold text-bloodstone">Match Summary</h2>
+              <div className="text-xs text-muted-text space-y-3 font-mono">
+                <div className="flex justify-between font-semibold">
                   <span>Matching Skills:</span>
-                  <span className="text-teal-400">{matchedSkills.length} / {jobSkills.length}</span>
+                  <span className="text-bloodstone">{matchedSkills.length} / {jobSkills.length}</span>
                 </div>
                 
                 {matchedSkills.length > 0 && (
                   <div className="flex flex-wrap gap-1">
                     {matchedSkills.map((s, i) => (
-                      <span key={i} className="bg-teal-500/10 text-teal-400 border border-teal-500/20 text-[10px] px-1.5 py-0.5 rounded">
+                      <span key={i} className="bg-sage/20 text-bloodstone border border-sage/25 text-[10px] px-2 py-0.5 rounded font-sans font-semibold">
                         {s}
                       </span>
                     ))}
@@ -231,13 +231,13 @@ export default function JobDetails() {
 
                 {missingSkills.length > 0 && (
                   <>
-                    <div className="flex justify-between border-t border-slate-850 pt-2">
+                    <div className="flex justify-between border-t border-sage/10 pt-2 font-semibold">
                       <span>Missing Skills:</span>
-                      <span className="text-amber-400">{missingSkills.length}</span>
+                      <span className="text-bloodstone/70">{missingSkills.length}</span>
                     </div>
                     <div className="flex flex-wrap gap-1">
                       {missingSkills.map((s, i) => (
-                        <span key={i} className="bg-amber-500/10 text-amber-400 border border-amber-500/20 text-[10px] px-1.5 py-0.5 rounded">
+                        <span key={i} className="bg-bloodstone/10 text-bloodstone border border-bloodstone/15 text-[10px] px-2 py-0.5 rounded font-sans font-semibold">
                           {s}
                         </span>
                       ))}
@@ -245,9 +245,9 @@ export default function JobDetails() {
                   </>
                 )}
 
-                <div className="h-1.5 w-full bg-slate-800 rounded">
+                <div className="h-2 w-full bg-vanilla rounded-full overflow-hidden">
                   <div 
-                    className="h-full bg-teal-500 rounded transition-all duration-500" 
+                    className="h-full bg-bloodstone rounded-full transition-all duration-500" 
                     style={{ width: `${matchScore}%` }}
                   ></div>
                 </div>
@@ -256,27 +256,27 @@ export default function JobDetails() {
           )}
 
           {/* Similar recommended jobs */}
-          <div className="bg-slate-900 border border-slate-800 p-6 rounded-2xl space-y-4 shadow-lg">
-            <h2 className="text-lg font-bold">Similar Recommendations</h2>
+          <div className="bg-white border border-sage/20 p-8 rounded-[20px] space-y-4 shadow-sm">
+            <h2 className="text-lg font-extrabold text-bloodstone">Similar Recommendations</h2>
             <div className="space-y-3">
               {similarJobs.length > 0 ? (
                 similarJobs.map((simJob) => (
-                  <div key={simJob.id || simJob._id} className="bg-slate-950 p-4 rounded-xl border border-slate-800 flex justify-between items-center hover:border-slate-700 transition-all">
+                  <div key={simJob.id || simJob._id} className="bg-vanilla/30 p-4 rounded-xl border border-sage/20 flex justify-between items-center hover:border-sage/45 transition-all">
                     <div>
-                      <h4 className="text-xs font-bold hover:text-blue-400">
+                      <h4 className="text-xs font-extrabold text-bloodstone hover:text-bloodstone-hover">
                         <Link to={`/jobs/${simJob.id || simJob._id}`}>{simJob.title}</Link>
                       </h4>
-                      <p className="text-slate-500 text-[10px] mt-0.5">{simJob.companyName || 'Apex Systems'}</p>
+                      <p className="text-muted-text text-[10px] mt-0.5">{simJob.companyName || 'Apex Systems'}</p>
                     </div>
                     {isAuthenticated && role === 'student' && simJob.matchScore !== undefined && (
-                      <span className="text-[10px] font-semibold bg-blue-500/10 text-blue-400 border border-blue-500/25 px-2 py-0.5 rounded-full">
+                      <span className="text-[10px] font-bold bg-sage/20 text-bloodstone px-2.5 py-0.5 rounded-full font-mono">
                         {simJob.matchScore}% match
                       </span>
                     )}
                   </div>
                 ))
               ) : (
-                <div className="text-center py-4 text-xs text-slate-500">
+                <div className="text-center py-4 text-xs text-muted-text">
                   No similar vacancies found.
                 </div>
               )}

@@ -25,10 +25,10 @@ export default function ApplicationTracker() {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center min-h-[calc(100vh-4rem)] bg-slate-950 text-white">
+      <div className="flex items-center justify-center min-h-[calc(100vh-4rem)] bg-vanilla text-dark-text animate-fade-in">
         <div className="flex flex-col items-center space-y-4">
-          <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-blue-500"></div>
-          <p className="text-slate-400 text-sm">Loading your application pipeline...</p>
+          <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-bloodstone"></div>
+          <p className="text-muted-text text-sm">Loading your application pipeline...</p>
         </div>
       </div>
     );
@@ -36,14 +36,14 @@ export default function ApplicationTracker() {
 
   if (error) {
     return (
-      <div className="max-w-7xl mx-auto px-4 py-8 text-center bg-slate-950 text-white min-h-[calc(100vh-4rem)] flex flex-col justify-center items-center">
-        <div className="bg-slate-900 border border-slate-800 p-8 rounded-2xl max-w-md space-y-4 shadow-lg">
-          <div className="text-red-500 text-4xl">⚠</div>
-          <h2 className="text-xl font-bold">Failed to Load Applications</h2>
-          <p className="text-slate-400 text-sm">{error}</p>
+      <div className="max-w-7xl mx-auto px-4 py-8 text-center bg-vanilla text-dark-text min-h-[calc(100vh-4rem)] flex flex-col justify-center items-center">
+        <div className="bg-white border border-sage/25 p-8 rounded-[20px] max-w-md space-y-4 shadow-sm animate-slide-up">
+          <div className="text-bloodstone text-4xl">⚠</div>
+          <h2 className="text-xl font-extrabold text-bloodstone">Failed to Load Applications</h2>
+          <p className="text-muted-text text-sm">{error}</p>
           <button 
             onClick={() => window.location.reload()} 
-            className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm font-semibold transition-colors"
+            className="bg-bloodstone hover:bg-bloodstone-hover text-white px-6 py-2.5 rounded-full text-sm font-semibold transition-colors shadow"
           >
             Retry
           </button>
@@ -53,21 +53,21 @@ export default function ApplicationTracker() {
   }
 
   const columns = [
-    { key: 'applied', label: 'Applied', colorClass: 'text-slate-350' },
-    { key: 'reviewed', label: 'Reviewed', colorClass: 'text-blue-400' },
-    { key: 'accepted', label: 'Accepted', colorClass: 'text-green-400' },
-    { key: 'rejected', label: 'Rejected', colorClass: 'text-red-405' }
+    { key: 'applied', label: 'Applied', colorClass: 'text-bloodstone' },
+    { key: 'reviewed', label: 'Reviewed', colorClass: 'text-bloodstone/80' },
+    { key: 'accepted', label: 'Accepted', colorClass: 'text-bloodstone/60' },
+    { key: 'rejected', label: 'Rejected', colorClass: 'text-muted-text' }
   ];
 
   return (
-    <div className="bg-slate-950 text-white min-h-[calc(100vh-4rem)] py-8 px-4 sm:px-6 lg:px-8">
+    <div className="bg-vanilla text-dark-text min-h-[calc(100vh-4rem)] py-12 px-4 sm:px-6 lg:px-8 animate-fade-in">
       <div className="max-w-7xl mx-auto space-y-8">
-        <div className="flex justify-between items-center pb-4 border-b border-slate-900">
+        <div className="flex justify-between items-center pb-6 border-b border-sage/20">
           <div>
-            <h1 className="text-3xl font-extrabold tracking-tight">Application Tracker</h1>
-            <p className="text-slate-400 text-sm">Track your submission pipelines, feedback, and placement results.</p>
+            <h1 className="text-3xl font-extrabold tracking-tight text-bloodstone">Application Tracker</h1>
+            <p className="text-muted-text text-sm">Track your submission pipelines, feedback, and placement results.</p>
           </div>
-          <Link to="/jobs" className="bg-blue-600 hover:bg-blue-750 text-white px-4 py-2 rounded-lg text-sm font-semibold transition-all">
+          <Link to="/jobs" className="bg-bloodstone hover:bg-bloodstone-hover text-white px-5 py-2.5 rounded-full text-xs font-semibold shadow hover:shadow-md hover:-translate-y-0.5 transition-all duration-200">
             Find More Jobs
           </Link>
         </div>
@@ -78,12 +78,12 @@ export default function ApplicationTracker() {
             const colApps = applications.filter((app) => app.status === col.key);
             
             return (
-              <div key={col.key} className="bg-slate-900 border border-slate-800 p-4 rounded-2xl space-y-4 shadow-md flex flex-col justify-between min-h-[400px]">
+              <div key={col.key} className="bg-white border border-sage/20 p-6 rounded-[20px] shadow-sm flex flex-col justify-between min-h-[450px] animate-slide-up">
                 <div className="space-y-4">
                   {/* Column Header */}
-                  <div className="flex justify-between items-center border-b border-slate-800 pb-2">
-                    <span className={`text-sm font-bold ${col.colorClass}`}>{col.label}</span>
-                    <span className="bg-slate-950 px-2 py-0.5 rounded text-xs text-slate-400 font-mono font-bold">
+                  <div className="flex justify-between items-center border-b border-sage/10 pb-3">
+                    <span className={`text-sm font-extrabold ${col.colorClass}`}>{col.label}</span>
+                    <span className="bg-vanilla px-2.5 py-1 rounded text-xs text-bloodstone font-bold font-mono">
                       {colApps.length}
                     </span>
                   </div>
@@ -94,35 +94,35 @@ export default function ApplicationTracker() {
                       colApps.map((app) => (
                         <div 
                           key={app.id || app._id} 
-                          className={`bg-slate-950 p-4 rounded-xl border hover:border-slate-700 transition-all space-y-2 shadow-sm ${
+                          className={`bg-vanilla/25 p-5 rounded-xl border hover:border-sage/45 transition-all space-y-2 shadow-sm ${
                             col.key === 'accepted' 
-                              ? 'border-emerald-950/50 hover:border-emerald-900/60' 
+                              ? 'border-sage/40' 
                               : col.key === 'rejected'
-                                ? 'opacity-60 border-slate-850'
-                                : 'border-slate-850'
+                                ? 'opacity-60 border-sage/20'
+                                : 'border-sage/20'
                           }`}
                         >
-                          <h4 className="text-sm font-bold hover:text-blue-450 transition-colors">
+                          <h4 className="text-sm font-extrabold text-bloodstone hover:text-bloodstone-hover transition-colors">
                             <Link to={`/jobs/${app.jobId?._id || app.jobId}`}>{app.jobTitle}</Link>
                           </h4>
-                          <p className="text-[11px] text-slate-400">{app.companyName || 'Apex Systems'}</p>
+                          <p className="text-[11px] text-muted-text">{app.companyName || 'Apex Systems'}</p>
                           
-                          <div className="flex justify-between items-center text-[10px] text-slate-500 pt-2 border-t border-slate-850 font-mono">
+                          <div className="flex justify-between items-center text-[10px] text-muted-text pt-2.5 border-t border-sage/10 font-mono font-medium">
                             <span>Score: {app.matchScore}%</span>
                             <span>{app.appliedAt?.split('T')[0] || 'Today'}</span>
                           </div>
                         </div>
                       ))
                     ) : (
-                      <div className="text-center py-8 text-xs text-slate-650 font-mono">
+                      <div className="text-center py-10 text-xs text-muted-text/50 font-mono">
                         Empty column
                       </div>
                     )}
                   </div>
                 </div>
 
-                <div className="text-center pt-2">
-                  <span className="text-[10px] text-slate-500 uppercase font-mono">
+                <div className="text-center pt-4">
+                  <span className="text-[9px] text-muted-text/60 uppercase tracking-widest font-mono font-semibold">
                     CareerGenie Pipeline
                   </span>
                 </div>
